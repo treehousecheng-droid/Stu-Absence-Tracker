@@ -134,7 +134,7 @@ h+=tile('Total days off',tot,'days',tr.length+' trip'+(tr.length===1?'':'s')+(v=
 h+=tile('Rotation leave',rot,'days','<i class="sw" style="background:var(--rot)"></i>');
 h+=tile('Travel days',tra,'days','<i class="sw" style="background:var(--travel)"></i>');
 if(oth)h+=tile('Other leave',oth,'days','<i class="sw" style="background:var(--other)"></i>');
-h+=tile('Days on board'+(b>TODAY?' to date':''),onboard,'days','<i class="sw" style="background:var(--onb);vertical-align:-1px;margin-right:6px"></i>'+pct+'% of '+elapsed+' days · excl. travel');
+h+=tile(v==='all'?'Days on board to date':(String(v)===String(new Date().getFullYear())?'Days on board this year':'Days on board in '+v),onboard,'days','<i class="sw" style="background:var(--onb);vertical-align:-1px;margin-right:6px"></i>'+pct+'% of '+elapsed+' days · excl. travel');
 var jf=TF>-1e8?TF:(S.entries.length?Math.min.apply(null,S.entries.map(function(e){return dn(e.start);})):TODAY),aOff=0;es.forEach(function(e){aOff+=ov(e,jf,TODAY);});var aOn=Math.max(0,TODAY-jf+1-aOff),dif=aOn-aOff;
 h+=tile('On board vs off',(dif>0?'+':'')+dif,'days',aOn+' on board · '+aOff+' off since '+fmt(jf));
 var LB=leaveBal();if(LB)h+='<div class="tile" style="border-color:var(--rot)"><div class="k" style="display:flex;justify-content:space-between;gap:8px">Leave balance'+(readOnly?'':'<button class="btn ghost sm" id="lb" style="padding:1px 8px;font-size:12px">Update</button>')+'</div><div class="v">'+LB.now+'<small>days</small></div><div class="n">'+LB.base+' on payslip '+fmt(LB.from)+'<br>+'+LB.plus+' on board · −'+LB.minus+' leave'+(LB.fut?'<br>'+LB.fut.bal+' after leave to '+fmt(LB.fut.d):'')+'</div></div>';
