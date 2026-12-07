@@ -273,6 +273,14 @@ function boot(){var go=function(){if(RAW.enc)login();else{setData(RAW);render();
 if(!/^https?:$/.test(location.protocol)){go();return;}
 root.innerHTML='<div class="wrap"><div class="card login"><div class="sub">Loading…</div></div></div>';
 fetch(DPATH+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.enc&&(b.updated||'')>(RAW.updated||''))RAW=b;},function(){}).then(go,go);}
+function refreshToday(){var n=new Date();TODAY=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);}
+var lastWake=0;
+function wake(){if(!S||document.querySelector('.overlay'))return;var t=Date.now();if(t-lastWake<5000)return;lastWake=t;refreshToday();render();
+if(SY&&TOK&&PW){pull();return;}
+if(KEY&&PW&&/^https?:$/.test(location.protocol)){fetch(DPATH+'?t='+t,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(b){if(b&&b.enc&&(b.updated||'')>(S.updated||''))return openBox(b,PW).then(function(r){setData(r.data);try{localStorage.setItem(LSKEY,JSON.stringify(b));}catch(_){}render();setSave('Updated from GitHub ✓ '+hm());});}).catch(function(){});}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')wake();});
+window.addEventListener('pageshow',function(e){if(e.persisted)wake();});
+setInterval(function(){if(document.visibilityState==='visible')wake();},300000);
 boot();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
